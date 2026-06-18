@@ -1,226 +1,213 @@
-# 🧠 Productive vs Unproductive Web Classifier
+# 🚀 Productivity Analytics – AI-Powered Web Classification System
 
-> **A real-time browser intelligence system that knows whether you're learning or procrastinating — before you do.**
+## Overview
 
-An AI-powered Chrome extension that classifies every webpage you visit using a custom-trained DistilBERT model running entirely on your machine. No cloud. No tracking. Just instant, honest feedback about your digital habits.
+Productivity Analytics is an AI-powered browser intelligence system designed to analyze web content and classify user activity as productive or unproductive in real time. The platform combines Natural Language Processing (NLP), Machine Learning, and browser automation to help users understand and improve their digital habits.
 
----
-
-## ✨ What Makes This Different
-
-This isn't just another productivity timer. It's a **semantic understanding engine** that reads the actual content of what you're consuming — YouTube transcripts, infinite-scroll feeds, long-form articles, streaming platforms — and tells you whether it aligns with your goals.
-
-**The result?** Real-time awareness of how you spend your attention.
+Unlike traditional productivity trackers that only measure screen time, Productivity Analytics focuses on understanding the actual content being consumed, providing meaningful insights into browsing behavior.
 
 ---
 
-## 🎯 Features
+## ✨ Features
 
-### 🔍 **Intelligent Content Extraction**
-Extracts meaningful text from virtually any web page:
-- **Standard websites** — articles, blogs, documentation
-- **Infinite-scroll feeds** — social media, news aggregators
-- **Video platforms** — YouTube transcripts and DOM parsing
-- **Streaming sites** — content metadata and descriptions
-- **Dynamic SPAs** — React, Vue, Angular applications
+### 🔍 Intelligent Content Analysis
 
-### 🤖 **Local Transformer Inference**
-- Fine-tuned **DistilBERT** binary classifier (productive vs. unproductive)
-- Runs on a **local FastAPI server** — your data never leaves your machine
-- Fast PyTorch inference with optimized **safetensors** format
-- No API keys, no rate limits, no compromises
+* Extracts meaningful textual content from web pages.
+* Supports articles, blogs, educational websites, and dynamic web applications.
+* Analyzes page content rather than relying solely on website URLs.
 
-### 🎨 **Chrome Extension (Manifest V3)**
-- **One-click classification** of any active tab
-- Clean, minimal UI with instant productivity scores
-- **Tab usage tracking** — see how long you've been on each page
-- **Persistent history** — stores your last classifications locally
-- Built with modern Chrome Extension standards
+### 🤖 AI-Based Classification
 
-### 📊 **Custom Training Dataset**
-Trained on a carefully curated, balanced dataset:
-- **Wikipedia** educational pages (500+ articles)
-- **Reddit** entertainment feeds (250+ threads)
-- **YouTube** transcripts (250+ videos per class)
-- Cleaned, tokenized, and balanced for optimal performance
+* Fine-tuned DistilBERT model for binary classification.
+* Categorizes web pages as:
 
----
+  * Productive
+  * Unproductive
+* Provides real-time productivity predictions.
 
-## 🏗️ Architecture
+### 🌐 Chrome Extension Integration
 
-```
-┌─────────────┐
-│ Browser Tab │
-└──────┬──────┘
-       │ (scrapes content)
-       ▼
-┌──────────────────┐
-│  Content Script  │
-└──────┬───────────┘
-       │ (extracts text)
-       ▼
-┌──────────────────┐
-│  Extension UI    │
-└──────┬───────────┘
-       │ (HTTP POST)
-       ▼
-┌──────────────────┐
-│ FastAPI Server   │
-│  localhost:9000  │
-└──────┬───────────┘
-       │ (inference)
-       ▼
-┌──────────────────┐
-│ DistilBERT Model │
-└──────┬───────────┘
-       │
-       ▼
-   📈 Result:
-   Productive / Unproductive
-```
+* One-click webpage analysis.
+* Lightweight and user-friendly interface.
+* Instant productivity feedback.
+* Stores browsing insights locally.
+
+### ⚡ Privacy-Focused Design
+
+* Runs inference on a local FastAPI server.
+* No cloud dependency.
+* User data remains on the local machine.
+
+### 📊 Activity Monitoring
+
+* Tracks browsing behavior.
+* Maintains classification history.
+* Generates insights into online activity patterns.
 
 ---
 
-## 🚀 Quick Start
+## 🏗 System Architecture
 
-### **1. Clone the Repository**
+Browser Tab
+
+↓
+
+Content Extraction
+
+↓
+
+Chrome Extension
+
+↓
+
+FastAPI Backend
+
+↓
+
+DistilBERT Model
+
+↓
+
+Classification Result
+
+↓
+
+Productive / Unproductive
+
+---
+
+## 🛠 Technology Stack
+
+### Frontend
+
+* Chrome Extension (Manifest V3)
+* HTML
+* CSS
+* JavaScript
+
+### Backend
+
+* FastAPI
+* Python
+
+### Machine Learning
+
+* DistilBERT
+* Hugging Face Transformers
+* PyTorch
+
+### Data Processing
+
+* NLP Pipelines
+* Text Preprocessing
+* Content Extraction
+
+---
+
+## 🚀 Installation
+
+### Clone Repository
 
 ```bash
-git clone https://github.com/<yourusername>/<repo-name>
-cd <repo-name>
+git clone https://github.com/Naveen-kumar-m3/Productivity-Analytics.git
+
+cd Productivity-Analytics
 ```
 
-### **2. Install Backend Dependencies**
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-> **Requirements:** Python 3.8+, PyTorch, Transformers, FastAPI, Uvicorn
-
-### **3. Start the FastAPI Server**
+### Run Backend Server
 
 ```bash
 uvicorn app:app --host 0.0.0.0 --port 9000
 ```
 
-✅ **Server running at:** `http://localhost:9000/predict`
+Server Endpoint:
 
----
-
-## 🧪 Test the API
-
-```bash
-curl -X POST "http://localhost:9000/predict" \
-  -H "Content-Type: application/json" \
-  -d '{"text": "I studied machine learning algorithms and neural networks today"}'
-```
-
-**Expected Response:**
-
-```json
-{
-  "productive": 0.94,
-  "unproductive": 0.06
-}
+```text
+http://localhost:9000/predict
 ```
 
 ---
 
-## 🎨 Install Chrome Extension
+## 🎯 How It Works
 
-1. Navigate to `chrome://extensions/`
-2. Enable **Developer Mode** (top-right toggle)
-3. Click **"Load unpacked"**
-4. Select the `gl_ext/` folder from this repository
-5. **Keep the FastAPI server running** in the background
-
-🎉 **You're ready!** Click the extension icon on any page to see its productivity score.
+1. User visits a webpage.
+2. Chrome Extension extracts page content.
+3. Extracted text is sent to the FastAPI backend.
+4. DistilBERT model performs classification.
+5. Results are returned instantly.
+6. User receives productivity feedback.
 
 ---
 
-## 📁 Project Structure
+## 📂 Project Structure
 
-```
-repo/
+```text
+Productivity-Analytics/
 │
-├── app.py                    # FastAPI inference server
-├── requirements.txt          # Python dependencies
+├── app.py
+├── requirements.txt
 │
-├── model/                    # Fine-tuned DistilBERT model
+├── model/
 │   ├── config.json
 │   ├── model.safetensors
 │   ├── tokenizer.json
 │   └── vocab.txt
 │
-├── gl_ext/                   # Chrome Extension (Manifest V3)
-│   ├── manifest.json         # Extension configuration
-│   ├── popup.html            # UI interface
-│   ├── popup.js              # UI logic
-│   ├── background.js         # Service worker
-│   ├── content.js            # Page content extraction
-│   └── icons/                # Extension icons
+├── extension/
+│   ├── manifest.json
+│   ├── popup.html
+│   ├── popup.js
+│   ├── background.js
+│   └── content.js
 │
-└── README.md                 # You are here
+└── README.md
 ```
 
 ---
 
-## 💡 Why This Exists
+## 📈 Learning Outcomes
 
-**Digital consumption is invisible.**
+Through this project, I gained practical experience in:
 
-You can track screen time, block websites, and set timers — but none of that tells you whether what you're reading is actually valuable. This tool changes that.
-
-By combining:
-- **Natural Language Processing** — understanding semantic content
-- **Browser automation** — real-time page scraping
-- **Local inference** — privacy-first, zero-latency classification
-
-...this project becomes an **always-on mirror** of your digital behavior.
-
-It's not about judgment. It's about **awareness**.
+* Natural Language Processing
+* Transformer-based Models
+* Browser Extension Development
+* REST API Development
+* Machine Learning Deployment
+* FastAPI Backend Development
+* Real-Time Classification Systems
 
 ---
 
 ## 🔮 Future Enhancements
 
-- [ ] **Per-category breakdown** (learning, entertainment, news, social)
-- [ ] **Daily productivity reports** with charts
-- [ ] **Focus mode** — auto-block unproductive sites
-- [ ] **Ollama integration** — run Llama 3 for even smarter classification
-- [ ] **Mobile support** — Android/iOS companion apps
+* Multi-category classification
+* Daily productivity reports
+* Analytics dashboard
+* Personalized recommendations
+* Focus mode for distraction management
+* Mobile application support
 
 ---
 
-## 🤝 Contributing
+## 👨‍💻 Developer
 
-Pull requests welcome! If you have ideas for:
-- Better content extraction methods
-- Improved model architectures
-- UI/UX enhancements
-- Dataset expansion
+Naveen Kumar M
 
-...open an issue or submit a PR.
+Integrated M.Sc. Software Systems
+
+PSG College of Technology
+
+GitHub: https://github.com/Naveen-kumar-m3
 
 ---
 
 ## 📄 License
 
-MIT License — feel free to fork, modify, and build on this project.
-
----
-
-## 🙏 Acknowledgments
-
-Built with:
-- **Hugging Face Transformers** — model training and inference
-- **FastAPI** — high-performance API framework
-- **Chrome Extensions API** — browser integration
-- **PyTorch** — deep learning backbone
-
----
-
-**Made with curiosity, caffeine, and a desire to understand where attention really goes.**
-
-⭐ **Star this repo if it helped you understand your browsing habits better.**
+This project is intended for educational, research, and learning purposes.
